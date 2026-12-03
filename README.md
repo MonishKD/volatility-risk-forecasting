@@ -19,6 +19,7 @@ A result showing that ML adds little is still a valid finding.
 
 **Getting started:** `START_HERE_CODING_AGENT.md` has the full scope and research
 protocol, and the reference papers are in `risk-volatility-documentation/`.
+New team member? Follow [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup and the issue-to-PR workflow.
 
 ## Status
 
