@@ -6,3 +6,6 @@ __pycache__/
 *.egg-info/
 # Raw provider snapshots stay local (see data/README.md); manifests are tracked.
 data/raw/*.csv
+# Personal Claude Code settings and notes (shared ones are .claude/settings.json and CLAUDE.md)
+.claude/settings.local.json
+CLAUDE.local.md
