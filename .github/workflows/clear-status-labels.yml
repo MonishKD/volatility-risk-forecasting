@@ -1,0 +1,29 @@
+name: clear status labels
+
+# A closed issue is either done (completed) or discarded (not planned), so it no
+# longer needs a "status: ..." label. Merging a PR with "Closes #N" closes the
+# issue but leaves the label behind; this removes it.
+
+on:
+  issues:
+    types: [closed]
+
+permissions:
+  issues: write
+
+jobs:
+  clear:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remove status labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          LABELS: ${{ toJSON(github.event.issue.labels.*.name) }}
+        run: |
+          echo "$LABELS" | jq -r '.[] | select(startswith("status: "))' |
+          while IFS= read -r label; do
+            echo "Removing \"$label\" from #$NUMBER"
+            gh issue edit "$NUMBER" --repo "$REPO" --remove-label "$label"
+          done

@@ -21,4 +21,5 @@ matching open issue assigned to the current user.
    `.github/pull_request_template.md` as the outline for the body.
 7. **Update the issue:**
    `gh issue edit <N> --remove-label "status: in progress" --add-label "status: in review"`.
-8. Give the PR link. Merging closes the issue automatically.
+8. Give the PR link. The PR can merge once the required `pytest` check passes. Merging
+   closes the issue, and `.github/workflows/clear-status-labels.yml` removes its status label.
