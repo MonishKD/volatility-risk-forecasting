@@ -25,4 +25,8 @@ def make_model(name: str):
         return NaiveModel("naive_1", "rv_1")
     if name == "naive_22":  # "tomorrow looks like the last month"
         return NaiveModel("naive_22", "rv_22")
+    if name == "har":  # OLS on rv_1, rv_5, rv_22 with an intercept
+        from vol_forecast.models.har import HARModel
+
+        return HARModel()
     raise ValueError(f"unknown model: {name}")

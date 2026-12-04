@@ -26,7 +26,8 @@ New team member? Follow [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup and the i
 Done so far: data pipeline, realized-volatility features, naive baselines,
 and a leakage-tested walk-forward evaluation loop on SPY, TLT, and GLD.
 Results and method notes: [`reports/days1_5/README.md`](reports/days1_5/README.md).
-Next: HAR, which completes Milestone 1 of `START_HERE_CODING_AGENT.md`.
+In progress: HAR. The model (`models/har.py`, statsmodels OLS) and its label-maturity
+and leakage tests are in; adding it to the walk-forward run (US-02.3) is next.
 
 ## Run it
 
