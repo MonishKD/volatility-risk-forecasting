@@ -33,7 +33,8 @@ How a team member gets set up, and how work flows from issue to merged PR.
 | `.claude/hooks/tests-must-pass.sh` | When Claude ends a turn with code changes, it runs the tests and sends Claude back if they fail |
 | `/start-subtask <issue>` | Checks the issue is free and not gated, assigns it to you, labels it in progress, makes a branch, plans |
 | `/finish-subtask <issue>` | Runs the tests, checks the research rules, commits, pushes, opens a PR with `Closes #N`, labels it in review |
-| `.github/workflows/tests.yml` | Runs the tests on every PR |
+| `.github/workflows/tests.yml` | Runs the tests on every PR. `main` requires this check, so a PR with failing tests can't merge |
+| `.github/workflows/clear-status-labels.yml` | Removes `status: ...` labels when an issue closes |
 
 Personal preferences go in `CLAUDE.local.md` or `.claude/settings.local.json`. Both are
 gitignored, so they never affect your teammate.
@@ -43,6 +44,7 @@ gitignored, so they never affect your teammate.
 1. Pick an open, unassigned subtask from the [issues](https://github.com/MonishKD/volatility-risk-forecasting/issues?q=is%3Aopen+label%3Asubtask+no%3Aassignee)
    and run `/start-subtask <number>` in Claude Code (or assign it to yourself by hand).
 2. Work on your branch. `main` is protected, so all changes arrive by pull request.
-3. Run `/finish-subtask <number>` to open the PR. Merging it closes the issue.
+3. Run `/finish-subtask <number>` to open the PR. It can merge once the `pytest` check
+   passes. Merging closes the issue and a workflow clears its status label.
 4. Two people share this repo, so never pick up an issue assigned to someone else. Pull
    `main` often (`git fetch origin && git rebase origin/main`) to avoid conflicts.

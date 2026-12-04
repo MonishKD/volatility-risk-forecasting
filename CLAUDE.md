@@ -62,14 +62,15 @@ until issue #24 (Milestone 1 review and sign-off) is closed.
   sub-issues titled `US-NN.k: ...` and labeled `subtask`.
 - Status: not started = open with no status label; `status: in progress`,
   `status: in review`, `status: blocked` labels; done = closed as completed;
-  discarded = closed as not planned.
+  discarded = closed as not planned. A workflow removes status labels when an issue closes.
 - Two people work here. **Check the assignee before starting an issue.** Don't take
   one that is assigned to someone else.
 - Use `/start-subtask <issue>` to begin and `/finish-subtask <issue>` to open the PR.
 
 ## Git
 
-- `main` is protected: changes go through pull requests only, with no force pushes.
+- `main` is protected: changes go through pull requests only, with no force pushes, and
+  the `pytest` CI check must pass before a PR can merge.
 - Branch from up-to-date `origin/main` as `<name>/us-NN.k-short-slug`, one subtask per PR
   where practical. Put `Closes #<issue>` in the PR body.
 - Ask before committing, pushing or opening a PR unless the person already asked for it.
