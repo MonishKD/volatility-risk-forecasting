@@ -84,6 +84,12 @@ across models, and hand-calculated QLIKE/RMSE with clip counting.
 - **Scope.** `START_HERE_CODING_AGENT.md` is the only scope document. Its Milestone 1 also
   requires HAR, which is not implemented yet; this run covers the data pipeline, naive
   baselines, and evaluation loop only.
+- **HAR library (US-02.1, decided 2026-12-03): statsmodels OLS.** `models/har.py` now exists
+  and is covered by tests, but it is not yet in the run config, so the results above contain no
+  HAR rows. We chose statsmodels over scikit-learn because it gives standard errors and
+  t-statistics along with each fit's coefficients, which US-02.5 (log coefficients at every
+  refit) needs, and it is the usual econometrics tool for HAR. Cost: about 0.8 s extra import
+  time in the test suite. This note moves to `reports/milestone1/README.md` with US-02.8/9.
 - Daily squared returns are a noisy stand-in for true variance; the papers in
   `risk-volatility-documentation/` use intraday realized variance. This is an adaptation.
 - Missing-bar detection compares the three ETFs against each other (same exchange calendar),

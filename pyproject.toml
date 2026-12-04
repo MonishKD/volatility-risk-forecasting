@@ -9,6 +9,7 @@ dependencies = [
     "yfinance",
     "matplotlib",
     "pyyaml",
+    "statsmodels>=0.15.0",
 ]
 
 [dependency-groups]

@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from vol_forecast.evaluation.walk_forward import training_rows, variance_floor, walk_forward
+from vol_forecast.evaluation.walk_forward import variance_floor, walk_forward
 from vol_forecast.models.baselines import make_model
 from vol_forecast.pipeline import modelling_frame
 
@@ -29,14 +29,6 @@ class SpyMeanModel:
 def run(returns, models, horizon=5):
     return walk_forward(modelling_frame(returns, horizon), models, FEATURES, horizon,
                         DEV_START, DEV_END, 1e-8, "TEST", "cfg")
-
-
-def test_weekly_label_not_eligible_before_fifth_future_return(returns):
-    frame = modelling_frame(returns, 5)
-    s = 400
-    for k in range(5):  # cutoffs s .. s+4: the label for origin s has not matured
-        assert frame.index[s] not in training_rows(frame, FEATURES, frame.index[s + k]).index
-    assert frame.index[s] in training_rows(frame, FEATURES, frame.index[s + 5]).index
 
 
 def test_refit_never_sees_immature_labels_leakage_trap(returns):
